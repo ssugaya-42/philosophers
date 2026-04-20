@@ -1,0 +1,70 @@
+#include "philo.h"
+#include <stdio.h>
+
+static int	all_ate_enough(t_data *data)
+{
+	int	i;
+	int	done;
+
+	if (data->must_eat == -1)
+		return (0);
+	i = 0;
+	done = 1;
+	pthread_mutex_lock(&data->state_mutex);
+	while (i < data->num_philo)
+	{
+		if (data->philos[i].meals_eaten < data->must_eat)
+			done = 0;
+		i++;
+	}
+	pthread_mutex_unlock(&data->state_mutex);
+	return (done);
+}
+
+static int	check_death_one(t_data *data, int i)
+{
+	long	now;
+	long	last;
+
+	now = get_time_ms();
+	pthread_mutex_lock(&data->state_mutex);
+	last = data->philos[i].last_meal_ms;
+	pthread_mutex_unlock(&data->state_mutex);
+	if (now - last >= data->time_to_die)
+	{
+		pthread_mutex_lock(&data->print_mutex);
+		if (is_sim_end(data) == 0)
+			printf("%ld %d died\n", elapsed_ms(data), data->philos[i].id);
+		pthread_mutex_unlock(&data->print_mutex);
+		set_sim_end(data);
+		return (1);
+	}
+	return (0);
+}
+
+void	*monitor_routine(void *arg)
+{
+	t_data	*data;
+	int		i;
+
+	data = (t_data *)arg;
+	while (is_sim_end(data) == 0)
+	{
+		i = 0;
+		while (i < data->num_philo && is_sim_end(data) == 0)
+		{
+			if (check_death_one(data, i) == 1)
+				return (NULL);
+			i++;
+		}
+		if (all_ate_enough(data) == 1)
+		{
+			pthread_mutex_lock(&data->print_mutex);
+			set_sim_end(data);
+			pthread_mutex_unlock(&data->print_mutex);
+			return (NULL);
+		}
+		usleep(1000);
+	}
+	return (NULL);
+}
