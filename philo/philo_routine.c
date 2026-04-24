@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   philo_routine.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ssugaya <ssugaya@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/04/24 18:02:05 by ssugaya           #+#    #+#             */
+/*   Updated: 2026/04/24 18:02:07 by ssugaya          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "philo.h"
 
 static void	set_last_meal(t_philo *p)
@@ -55,8 +67,7 @@ void	*philo_routine(void *arg)
 	t_philo	*p;
 
 	p = (t_philo *)arg;
-	if (p->id % 2 == 0)
-		usleep(1000);
+	stagger_start(p);
 	while (is_sim_end(p->data) == 0)
 	{
 		if (take_forks(p) == 0)
@@ -73,6 +84,7 @@ void	*philo_routine(void *arg)
 		if (is_sim_end(p->data) != 0)
 			break ;
 		print_action(p, "is thinking");
+		think_wait(p);
 	}
 	return (NULL);
 }

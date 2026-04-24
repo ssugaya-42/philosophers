@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philo.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ssugaya <ssugaya@student.42tokyo.jp>         +#+  +:+       +#+        */
+/*   By: ssugaya <ssugaya@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/02/25                                #+#    #+#             */
-/*   Updated: 2026/02/25                                ###   ########.fr       */
+/*   Created: 2026/04/24 18:04:03 by ssugaya           #+#    #+#             */
+/*   Updated: 2026/04/24 18:04:05 by ssugaya          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,8 @@ void	print_action(t_philo *philo, const char *msg);
 /* time_utils.c */
 long	get_time_ms(void);
 long	elapsed_ms(t_data *data);
+void	stagger_start(t_philo *p);
+void	think_wait(t_philo *p);
 void	ft_usleep_ms(t_data *data, long ms);
 
 /* routines */
