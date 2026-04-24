@@ -27,18 +27,19 @@ static int	check_death_one(t_data *data, int i)
 	long	last;
 
 	now = get_time_ms();
+	pthread_mutex_lock(&data->print_mutex);
 	pthread_mutex_lock(&data->state_mutex);
 	last = data->philos[i].last_meal_ms;
-	pthread_mutex_unlock(&data->state_mutex);
-	if (now - last >= data->time_to_die)
+	if (data->sim_end == 0 && now - last >= data->time_to_die)
 	{
-		pthread_mutex_lock(&data->print_mutex);
-		if (is_sim_end(data) == 0)
-			printf("%ld %d died\n", elapsed_ms(data), data->philos[i].id);
+		data->sim_end = 1;
+		pthread_mutex_unlock(&data->state_mutex);
+		printf("%ld %d died\n", now - data->start_ms, data->philos[i].id);
 		pthread_mutex_unlock(&data->print_mutex);
-		set_sim_end(data);
 		return (1);
 	}
+	pthread_mutex_unlock(&data->state_mutex);
+	pthread_mutex_unlock(&data->print_mutex);
 	return (0);
 }
 

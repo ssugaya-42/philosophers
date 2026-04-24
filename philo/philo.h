@@ -68,7 +68,7 @@ void	print_action(t_philo *philo, const char *msg);
 /* time_utils.c */
 long	get_time_ms(void);
 long	elapsed_ms(t_data *data);
-void	ft_usleep_ms(long ms);
+void	ft_usleep_ms(t_data *data, long ms);
 
 /* routines */
 void	*philo_routine(void *arg);

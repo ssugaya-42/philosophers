@@ -1,6 +1,6 @@
 #include "philo.h"
 
-long get_time_ms(void)
+long	get_time_ms(void)
 {
 	struct timeval	tv;
 	long			ms;
@@ -15,9 +15,13 @@ long	elapsed_ms(t_data *data)
 	return (get_time_ms() - data->start_ms);
 }
 
-void	ft_usleep_ms(long ms)
+void	ft_usleep_ms(t_data *data, long ms)
 {
+	long	start;
+
 	if (ms <= 0)
 		return ;
-	usleep((useconds_t)(ms * 200));
+	start = get_time_ms();
+	while (is_sim_end(data) == 0 && get_time_ms() - start < ms)
+		usleep(500);
 }

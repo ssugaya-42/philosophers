@@ -7,6 +7,7 @@ PTHREAD	= -pthread
 SRCS	= main.c \
 		  parse.c \
 		  init.c \
+		  cleanup.c \
 		  state.c \
 		  print.c \
 		  time_utils.c \

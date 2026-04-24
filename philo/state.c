@@ -1,6 +1,6 @@
 #include "philo.h"
 
-int is_sim_end(t_data *data)
+int	is_sim_end(t_data *data)
 {
 	int	end;
 

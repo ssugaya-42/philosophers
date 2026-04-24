@@ -57,18 +57,21 @@ void	*philo_routine(void *arg)
 	p = (t_philo *)arg;
 	if (p->id % 2 == 0)
 		usleep(1000);
-	set_last_meal(p);
 	while (is_sim_end(p->data) == 0)
 	{
 		if (take_forks(p) == 0)
 			return (NULL);
 		set_last_meal(p);
 		print_action(p, "is eating");
-		ft_usleep_ms(p->data->time_to_eat);
+		ft_usleep_ms(p->data, p->data->time_to_eat);
 		inc_meals(p);
 		drop_forks(p);
+		if (is_sim_end(p->data) != 0)
+			break ;
 		print_action(p, "is sleeping");
-		ft_usleep_ms(p->data->time_to_sleep);
+		ft_usleep_ms(p->data, p->data->time_to_sleep);
+		if (is_sim_end(p->data) != 0)
+			break ;
 		print_action(p, "is thinking");
 	}
 	return (NULL);

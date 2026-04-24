@@ -12,11 +12,25 @@ static void	join_philos(t_data *data, int count)
 	}
 }
 
+static void	set_start_time(t_data *data)
+{
+	int	i;
+
+	data->start_ms = get_time_ms();
+	i = 0;
+	while (i < data->num_philo)
+	{
+		data->philos[i].last_meal_ms = data->start_ms;
+		i++;
+	}
+}
+
 int	start_threads(t_data *data)
 {
 	pthread_t	monitor;
 	int			i;
 
+	set_start_time(data);
 	i = 0;
 	while (i < data->num_philo)
 	{
@@ -29,7 +43,7 @@ int	start_threads(t_data *data)
 		}
 		i++;
 	}
-	if (pthread_create(&monitor, NULL,monitor_routine, data) != 0)
+	if (pthread_create(&monitor, NULL, monitor_routine, data) != 0)
 	{
 		set_sim_end(data);
 		join_philos(data, data->num_philo);

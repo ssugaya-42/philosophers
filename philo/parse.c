@@ -1,16 +1,16 @@
 #include "philo.h"
 #include <limits.h>
 
-int ft_isdigit(int i)
+int	ft_isdigit(int i)
 {
 	if ('0' <= i && i <= '9')
 		return (1);
 	return (0);
 }
 
-static  int is_number_str(const char *s)
+static int	is_number_str(const char *s)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	if (s[0] == '\0')
@@ -24,7 +24,7 @@ static  int is_number_str(const char *s)
 	return (1);
 }
 
-long    ft_atoi_safe(const char *s, int *ok)
+long	ft_atoi_safe(const char *s, int *ok)
 {
 	long	result;
 	long	tmp;
@@ -48,10 +48,10 @@ long    ft_atoi_safe(const char *s, int *ok)
 	return (result);
 }
 
-static int  set_one_value(int *dst, const char *arg)
+static int	set_one_value(int *dst, const char *arg)
 {
-	int     ok;
-	long    v;
+	int		ok;
+	long	v;
 
 	ok = 1;
 	if (is_number_str(arg) == 0)
@@ -63,7 +63,7 @@ static int  set_one_value(int *dst, const char *arg)
 	return (1);
 }
 
-int parse_args(t_data *data, int argc, char **argv)
+int	parse_args(t_data *data, int argc, char **argv)
 {
 	data->must_eat = -1;
 	if (argc != 5 && argc != 6)
@@ -80,4 +80,3 @@ int parse_args(t_data *data, int argc, char **argv)
 		return (0);
 	return (1);
 }
-
